@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>뷰로 개인정보 처리방침</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: #f2f2f4; color: #111; font-family: -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif; }
+  main { max-width: 720px; margin: 0 auto; padding: calc(28px + env(safe-area-inset-top)) 18px calc(40px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 14px; }
+  h1 { font-size: 24px; margin: 4px 4px 0; }
+  .lead { font-size: 15px; color: #55555c; line-height: 1.65; margin: 0 4px; }
+  section { background: #fff; border-radius: 20px; padding: 18px 18px 14px; box-shadow: 0 2px 12px rgba(0,0,0,.04); }
+  h2 { font-size: 17px; margin: 0 0 10px; }
+  p, li { font-size: 15px; line-height: 1.7; margin: 0 0 6px; }
+  ul { margin: 0; padding-left: 20px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.55; }
+  th, td { text-align: left; vertical-align: top; padding: 8px 6px; border-top: 1px solid #ececf0; }
+  th { width: 34%; font-weight: 700; }
+  a { color: #111; font-weight: 700; }
+  .muted { color: #77777e; font-size: 14px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>개인정보 처리방침</h1>
+  <p class="lead">뷰로(Beaulo, 이하 '앱')는 미용실 매장의 매출 · 직원 · 급여 관리를 돕는 서비스예요. 앱을 운영하는 뷰로(이하 '운영자')는 개인정보 보호법에 따라 아래와 같이 개인정보를 처리해요.</p>
+
+  <section>
+    <h2>1. 받는 정보와 쓰는 곳</h2>
+    <table>
+      <tr><th>매장 대표 (가입할 때)</th><td>이름, 휴대폰 번호, 이메일, 매장 상호, 사업자등록번호<br><span class="muted">가입 확인, 본인 확인(코드 찾기), 세금계산서, 서비스 안내</span></td></tr>
+      <tr><th>직원 (매장이 입력)</th><td>이름, 휴대폰 번호, 생일, 직급 · 지점, 근무 · 휴무, 매출 · 고객수 기록, 연차, 급여 · 명세서, 면담 기록, 명함 정보<br><span class="muted">매장의 매출 · 직원 · 급여 관리 (매장이 정한 목적으로만)</span></td></tr>
+      <tr><th>앱을 쓸 때 자동으로</th><td>기기 모델 · 운영체제 · 앱 버전, 앱이 만든 기기 구분 값, 푸시 알림 주소, 로그인 시각, 오류 기록<br><span class="muted">로그인 기기 관리, 다른 기기 로그아웃, 알림 보내기, 오류 고치기</span></td></tr>
+      <tr><th>사진</th><td>마감 영수증 사진, 업무 자료 · 과제 영상, 통장 입금 내역 캡처<br><span class="muted">영수증 · 입금 내역의 글자 읽기, 업무 공유. 통장 캡처는 글자만 읽고 사진은 저장하지 않아요.</span></td></tr>
+      <tr><th>가입 문의 · 삭제 요청</th><td>매장 이름, 이름, 전화번호, 남긴 말, 접속 IP<br><span class="muted">상담 · 요청 처리, 같은 곳에서 너무 많이 보내는 것 막기</span></td></tr>
+    </table>
+    <p class="muted" style="margin-top:10px">지문 · 얼굴 인증은 휴대폰 안에서만 확인해요. 앱과 운영자는 지문 · 얼굴 정보를 받지 않아요. 위치 정보, 연락처 목록은 받지 않아요.</p>
+  </section>
+
+  <section>
+    <h2>2. 보관 기간과 지우는 방법</h2>
+    <ul>
+      <li>매장 · 직원 정보와 기록: 매장이 탈퇴할 때까지. 직원이 삭제되면 그 직원의 정보와 개인 기록을 지워요.</li>
+      <li>마감 영수증 사진: 90일. 과제 영상: 1~4주.</li>
+      <li>가입 문의 · 삭제 요청: 1년.</li>
+      <li>법에서 보관하라고 정한 기록(예: 세금 · 근로 관련 기록)은 그 기간 동안 따로 보관한 뒤 지워요.</li>
+      <li>기간이 끝난 정보는 다시 살릴 수 없게 지워요. 백업은 암호화해서 보관하고, 정해진 기간이 지나면 지워요.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>3. 다른 곳에 주는 경우</h2>
+    <p>운영자는 개인정보를 다른 곳에 주지 않아요. 다만 법에 따라 수사기관 등이 요청하는 경우는 예외예요.</p>
+  </section>
+
+  <section>
+    <h2>4. 처리를 맡기는 곳 (위탁 · 국외 이전)</h2>
+    <table>
+      <tr><th>Supabase</th><td>서버 · 데이터 · 파일 보관 (해외 서버일 수 있음)</td></tr>
+      <tr><th>Expo</th><td>푸시 알림 보내기 (미국)</td></tr>
+      <tr><th>Google Cloud</th><td>영수증 · 입금 내역 사진의 글자 읽기 (해외)</td></tr>
+      <tr><th>Cloudflare</th><td>암호화한 백업 보관 (해외)</td></tr>
+      <tr><th>솔라피</th><td>인증 · 안내 문자 보내기 (국내)</td></tr>
+    </table>
+    <p class="muted" style="margin-top:10px">정보는 인터넷으로 보낼 때와 보관할 때 암호화해요. 맡기는 곳이 바뀌면 이 페이지에 알려 드려요.</p>
+  </section>
+
+  <section>
+    <h2>5. 매장과 운영자의 관계</h2>
+    <p>직원 정보는 매장(대표)이 직원 관리를 위해 앱에 보관하는 정보예요. 이때 매장은 운영자에게 개인정보 처리를 맡기는 것이고, 운영자는 매장이 정한 목적으로만 다뤄요. 운영자는 매장이 허락하지 않으면 매장의 매출 · 급여 · 직원 자료를 보지 않아요.</p>
+  </section>
+
+  <section>
+    <h2>6. 내 정보 보기 · 고치기 · 삭제</h2>
+    <ul>
+      <li>내 정보는 앱의 설정에서 보거나 고칠 수 있어요. 직원 정보는 매장 대표가 고칠 수 있어요.</li>
+      <li>계정 삭제: 앱의 <b>설정 › 계정 삭제 요청</b>, 또는 <a href="../delete/">계정 삭제 요청 페이지</a>에서 요청할 수 있어요.</li>
+      <li>만 14세 미만은 가입할 수 없어요.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>7. 개인정보 보호책임자 · 문의</h2>
+    <p>운영자: 뷰로<br>보호책임자: 뷰로 대표 <span class="muted">(이름)</span><br>문의: <span class="muted">(이메일)</span> · <a href="../delete/">요청 페이지</a></p>
+    <p class="muted">개인정보 침해 신고 · 상담: 개인정보침해신고센터(국번 없이 118, privacy.kisa.or.kr), 개인정보분쟁조정위원회(1833-6972, www.kopico.go.kr)</p>
+  </section>
+
+  <p class="muted" style="margin:0 4px">시행일: 2026년 12월 6일</p>
+</main>
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>뷰로 계정 삭제 요청</title>
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; background: #f2f2f4; color: #111; font-family: -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif; }
+  main { max-width: 520px; margin: 0 auto; padding: calc(28px + env(safe-area-inset-top)) 18px calc(36px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 14px; }
+  h1 { font-size: 22px; margin: 4px 4px 0; }
+  .lead { font-size: 14px; color: #6b6b72; line-height: 1.55; margin: 0 4px; }
+  .card { background: #fff; border-radius: 20px; padding: 18px 16px; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 2px 12px rgba(0,0,0,.04); }
+  label { display: flex; flex-direction: column; gap: 6px; font-size: 15px; font-weight: 700; }
+  label small { font-weight: 500; color: #8a8a92; }
+  input, textarea { font: inherit; font-size: 16px; font-weight: 500; padding: 12px 14px; border: 1px solid #dcdce0; border-radius: 14px; background: #fff; outline: none; }
+  input:focus, textarea:focus { border-color: #111; }
+  textarea { min-height: 90px; resize: vertical; }
+  .chips { display: flex; gap: 8px; }
+  .chip { flex: 1; padding: 11px 6px; border-radius: 14px; border: 1.5px solid #dcdce0; background: #fff; font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; }
+  .chip.on { background: #111; color: #fff; border-color: #111; }
+  .agree { display: flex; align-items: flex-start; gap: 10px; font-size: 14px; font-weight: 600; line-height: 1.5; }
+  .agree input { width: 20px; height: 20px; margin: 1px 0 0; accent-color: #111; }
+  .agree small { display: block; font-weight: 500; color: #6b6b72; }
+  button.send { min-height: 54px; border: 0; border-radius: 16px; background: #111; color: #fff; font: inherit; font-size: 17px; font-weight: 700; cursor: pointer; }
+  button.send:disabled { opacity: .35; cursor: default; }
+  .msg { color: #c62828; font-size: 14px; font-weight: 600; text-align: center; min-height: 20px; margin: 0; }
+  .done { text-align: center; padding: 28px 16px; }
+  .done h2 { margin: 0 0 8px; font-size: 20px; }
+  .done p { margin: 0; color: #6b6b72; line-height: 1.6; font-size: 15px; }
+  [hidden] { display: none !important; }
+  label.agree { flex-direction: row; }
+  .steps { margin: 0; padding-left: 20px; font-size: 15px; line-height: 1.7; }
+  .lead b { color: #111; }
+  a { color: #111; font-weight: 700; }
+</style>
+</head>
+<body>
+<main>
+  <h1>계정 삭제 요청</h1>
+  <p class="lead">뷰로(Beaulo) 앱의 계정 삭제를 요청하는 곳이에요.</p>
+  <div class="card">
+    <p style="margin:0;font-size:16px;font-weight:700">앱에서 요청하기</p>
+    <ol class="steps">
+      <li>앱 <b>홈</b> 화면 오른쪽 위 <b>설정</b>(톱니바퀴)을 눌러요.</li>
+      <li><b>계정 삭제 요청</b> › <b>삭제 요청 보내기</b>를 눌러요.</li>
+    </ol>
+    <p class="lead" style="margin:0">직원 계정은 매장 대표님이 삭제해요. 대표 계정을 삭제하면 매장 전체(직원 계정과 기록)가 삭제되고, 운영자가 연락드려 확인한 뒤 처리해요.</p>
+  </div>
+  <p class="lead">앱을 지웠거나 로그인할 수 없으면 아래에 남겨 주세요. 본인인지 전화로 확인한 뒤 처리해요.</p>
+  <form id="f" class="card" novalidate>
+    <label>이름<input name="name" maxlength="20" placeholder="예) 김○○" required></label>
+    <label>전화번호 <small>(앱에 등록된 번호)</small><input name="phone" inputmode="tel" maxlength="13" placeholder="예) 010-0000-0000" required></label>
+    <label>매장 이름 · 매장 코드 <small>(선택)</small><input name="salon" maxlength="40" placeholder="예) ○○헤어"></label>
+    <label>남길 말 <small>(선택)</small><textarea name="note" maxlength="300" placeholder="예) 직원 계정만 지우고 싶어요"></textarea></label>
+    <label class="agree"><input type="checkbox" name="agree"><span>(필수) 요청 처리를 위한 개인정보 수집 동의<small>본인 확인과 요청 처리를 위해 이름 · 전화번호를 받아요. 처리에만 쓰고 1년 뒤 지워요.</small></span></label>
+    <p class="msg" id="msg"></p>
+    <button class="send" id="send" type="submit" disabled>삭제 요청 보내기</button>
+  </form>
+  <div class="card done" id="done" hidden><h2>요청을 받았어요</h2><p>적어 주신 번호로 연락드려 본인인지 확인한 뒤 처리해요.</p></div>
+  <div class="card">
+    <p style="margin:0;font-size:16px;font-weight:700">지워지는 정보 · 남는 정보</p>
+    <ul class="steps" style="margin:0">
+      <li>지워요: 이름 · 연락처 · 생일 같은 계정 정보, 직접 입력한 매출 · 고객수 · 연차 같은 기록, 로그인 기기 정보</li>
+      <li>남아요: 세금 · 근로 관련 법에서 보관하라고 정한 기록(예: 급여 명세)은 그 기간 동안만 보관한 뒤 지워요.</li>
+      <li>보통 요청을 받은 뒤 7일 안에 처리해요.</li>
+    </ul>
+  </div>
+  <p class="lead"><a href="../privacy/">개인정보 처리방침</a></p>
+</main>
+<script>
+// 계정 삭제 요청 (12/6): 서버 함수 delete_request_web (로그인 없이) → 운영 › 계정 삭제 요청. 같은 번호 · 같은 곳 하루 3번까지
+(function () {
+  var URL_ = 'https://dvizbamnfhxrhdewoeja.supabase.co/rest/v1/rpc/delete_request_web';
+  var KEY = 'sb_publishable_OTa1GnWFTKZcy8a1vImqVA_YM1RQcJF'; // 앱에도 들어 있는 공개 열쇠 (비밀 아님)
+  var f = document.getElementById('f'), send = document.getElementById('send'), msg = document.getElementById('msg');
+  var phone = f.elements.phone;
+  phone.addEventListener('input', function () {
+    var d = phone.value.replace(/[^0-9]/g, '').slice(0, 11);
+    phone.value = d.length > 7 ? d.slice(0, 3) + '-' + d.slice(3, d.length - 4) + '-' + d.slice(-4) : d.length > 3 ? d.slice(0, 3) + '-' + d.slice(3) : d;
+  });
+  function okNow() { return f.elements.name.value.trim() && /^0\d{1,2}-\d{3,4}-\d{4}$/.test(phone.value) && f.elements.agree.checked; }
+  f.addEventListener('input', function () { send.disabled = !okNow(); msg.textContent = ''; });
+  f.addEventListener('change', function () { send.disabled = !okNow(); });
+  var MSG = { bad: '이름을 적어 주세요.', bad_phone: '전화번호를 확인해 주세요.', no_agree: '개인정보 수집에 동의해 주세요.', limit: '오늘은 더 보낼 수 없어요. 내일 다시 보내 주세요.' };
+  f.onsubmit = function (e) {
+    e.preventDefault();
+    if (!okNow()) return;
+    send.disabled = true; send.textContent = '보내는 중…';
+    fetch(URL_, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', apikey: KEY },
+      body: JSON.stringify({ p: { name: f.elements.name.value.trim(), phone: phone.value, salon: f.elements.salon.value.trim(), note: f.elements.note.value.trim(), agree: true } })
+    }).then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
+      .then(function (x) {
+        if (x.ok && x.j === 'ok') { f.hidden = true; document.getElementById('done').hidden = false; window.scrollTo(0, 0); return; }
+        msg.textContent = (x.ok && MSG[x.j]) || '잠시 후 다시 시도해 주세요.';
+        send.disabled = false; send.textContent = '삭제 요청 보내기';
+      })
+      .catch(function () { msg.textContent = '인터넷 연결을 확인해 주세요.'; send.disabled = false; send.textContent = '삭제 요청 보내기'; });
+  };
+})();
+</script>
+</body>
+</html>
