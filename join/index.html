@@ -13,6 +13,8 @@
   .card { background: #fff; border-radius: 20px; padding: 18px 16px; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 2px 12px rgba(0,0,0,.04); }
   label { display: flex; flex-direction: column; gap: 6px; font-size: 15px; font-weight: 700; }
   label small { font-weight: 500; color: #8a8a92; }
+  .lt { display: block; }
+  label.agree { flex-direction: row; }
   input, textarea { font: inherit; font-size: 16px; font-weight: 500; padding: 12px 14px; border: 1px solid #dcdce0; border-radius: 14px; background: #fff; outline: none; }
   input:focus, textarea:focus { border-color: #111; }
   textarea { min-height: 90px; resize: vertical; }
@@ -39,15 +41,15 @@
     <label>매장 이름<input name="salonName" maxlength="30" placeholder="예) ○○헤어" required></label>
     <label>대표 이름<input name="ownerName" maxlength="20" placeholder="예) 김○○" required></label>
     <label>전화번호<input name="phone" inputmode="tel" maxlength="13" placeholder="예) 010-0000-0000" required></label>
-    <label>지역 <small>(선택)</small><input name="region" maxlength="30" placeholder="예) 서울 ○○구"></label>
+    <label><span class="lt">지역 <small>(선택)</small></span><input name="region" maxlength="30" placeholder="예) 서울 ○○구"></label>
     <div>
-      <label style="margin-bottom:6px">매장 형태 <small>(선택)</small></label>
+      <label style="margin-bottom:6px"><span class="lt">매장 형태 <small>(선택)</small></span></label>
       <div class="chips"><button type="button" class="chip" data-k="single">단독 매장</button><button type="button" class="chip" data-k="multi">지점이 있는 매장</button></div>
     </div>
-    <label>직원 수 <small>(선택)</small><input name="staffCount" maxlength="20" placeholder="예) 5명"></label>
-    <label>지금 쓰는 프로그램 <small>(선택)</small><input name="program" maxlength="40" placeholder="예) 고객관리 프로그램 이름"></label>
-    <label>알게 된 경로 <small>(선택)</small><input name="source" maxlength="40" placeholder="예) 지인 소개"></label>
-    <label>궁금한 점 <small>(선택)</small><textarea name="note" maxlength="500" placeholder="자유롭게 적어 주세요"></textarea></label>
+    <label><span class="lt">직원 수 <small>(선택)</small></span><input name="staffCount" maxlength="20" placeholder="예) 5명"></label>
+    <label><span class="lt">지금 쓰는 프로그램 <small>(선택)</small></span><input name="program" maxlength="40" placeholder="예) 고객관리 프로그램 이름"></label>
+    <label><span class="lt">알게 된 경로 <small>(선택)</small></span><input name="source" maxlength="40" placeholder="예) 지인 소개"></label>
+    <label><span class="lt">궁금한 점 <small>(선택)</small></span><textarea name="note" maxlength="500" placeholder="자유롭게 적어 주세요"></textarea></label>
     <label class="agree"><input type="checkbox" name="agree"><span>(필수) 상담을 위한 개인정보 수집 동의<small>상담을 위해 매장 이름 · 대표 이름 · 전화번호를 받아요. 상담에만 쓰고 1년 뒤 지워요.</small></span></label>
     <p class="msg" id="msg"></p>
     <button class="send" id="send" type="submit" disabled>문의 남기기</button>

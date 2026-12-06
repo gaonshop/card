@@ -13,6 +13,12 @@
   .card { background: #fff; border-radius: 20px; padding: 18px 16px; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 2px 12px rgba(0,0,0,.04); }
   label { display: flex; flex-direction: column; gap: 6px; font-size: 15px; font-weight: 700; }
   label small { font-weight: 500; color: #8a8a92; }
+  .lt { display: block; }
+  table.kv { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.55; }
+  table.kv th, table.kv td { text-align: left; vertical-align: top; padding: 9px 4px; border-top: 1px solid #ececf0; }
+  table.kv tr:first-child th, table.kv tr:first-child td { border-top: 0; }
+  table.kv th { width: 30%; font-weight: 700; white-space: nowrap; }
+  .sec { margin: 0; font-size: 16px; font-weight: 700; }
   input, textarea { font: inherit; font-size: 16px; font-weight: 500; padding: 12px 14px; border: 1px solid #dcdce0; border-radius: 14px; background: #fff; outline: none; }
   input:focus, textarea:focus { border-color: #111; }
   textarea { min-height: 90px; resize: vertical; }
@@ -38,38 +44,42 @@
 <body>
 <main>
   <h1>계정 삭제 요청</h1>
-  <p class="lead">뷰로(Beaulo) 앱의 계정 삭제를 요청하는 곳이에요.</p>
+  <p class="lead">뷰로(Beaulo) 앱의 계정과 관련 정보의 삭제를 요청할 수 있습니다.</p>
   <div class="card">
-    <p style="margin:0;font-size:16px;font-weight:700">앱에서 요청하기</p>
+    <p class="sec">앱에서 요청</p>
     <ol class="steps">
-      <li>앱 <b>홈</b> 화면 오른쪽 위 <b>설정</b>(톱니바퀴)을 눌러요.</li>
-      <li><b>계정 삭제 요청</b> › <b>삭제 요청 보내기</b>를 눌러요.</li>
+      <li>앱 <b>홈</b> 화면 오른쪽 위 <b>설정</b>(톱니바퀴)을 누릅니다.</li>
+      <li>맨 아래 <b>계정 삭제 요청</b>을 누르고, 개인 코드로 확인한 뒤 요청합니다.</li>
     </ol>
-    <p class="lead" style="margin:0">직원 계정은 매장 대표님이 삭제해요. 대표 계정을 삭제하면 매장 전체(직원 계정과 기록)가 삭제되고, 운영자가 연락드려 확인한 뒤 처리해요.</p>
+    <table class="kv">
+      <tr><th>직원 계정</th><td>매장 대표가 삭제합니다.</td></tr>
+      <tr><th>대표 계정</th><td>매장 전체(직원 계정 · 기록 포함)가 삭제됩니다. 운영자가 본인 확인 후 처리합니다. 대표가 여러 명인 매장은 계약 대표 외의 대표 계정만 따로 삭제할 수 있습니다.</td></tr>
+    </table>
   </div>
-  <p class="lead">앱을 지웠거나 로그인할 수 없으면 아래에 남겨 주세요. 본인인지 전화로 확인한 뒤 처리해요.</p>
+  <p class="lead">앱을 삭제했거나 로그인할 수 없는 경우 아래 양식으로 요청할 수 있습니다. 등록된 전화번호로 본인 확인 후 처리합니다.</p>
   <form id="f" class="card" novalidate>
-    <label>이름<input name="name" maxlength="20" placeholder="예) 김○○" required></label>
-    <label>전화번호 <small>(앱에 등록된 번호)</small><input name="phone" inputmode="tel" maxlength="13" placeholder="예) 010-0000-0000" required></label>
-    <label>매장 이름 · 매장 코드 <small>(선택)</small><input name="salon" maxlength="40" placeholder="예) ○○헤어"></label>
-    <label>남길 말 <small>(선택)</small><textarea name="note" maxlength="300" placeholder="예) 직원 계정만 지우고 싶어요"></textarea></label>
-    <label class="agree"><input type="checkbox" name="agree"><span>(필수) 요청 처리를 위한 개인정보 수집 동의<small>본인 확인과 요청 처리를 위해 이름 · 전화번호를 받아요. 처리에만 쓰고 1년 뒤 지워요.</small></span></label>
+    <label><span class="lt">이름</span><input name="name" maxlength="20" placeholder="예) 김○○" required></label>
+    <label><span class="lt">전화번호 <small>(앱에 등록된 번호)</small></span><input name="phone" inputmode="tel" maxlength="13" placeholder="예) 010-0000-0000" required></label>
+    <label><span class="lt">매장 이름 <small>(선택)</small></span><input name="salon" maxlength="40" placeholder="예) ○○헤어"></label>
+    <label><span class="lt">전달 사항 <small>(선택)</small></span><textarea name="note" maxlength="300" placeholder="예) 평일 오후 2시 이후 통화 가능"></textarea></label>
+    <label class="agree"><input type="checkbox" name="agree"><span>(필수) 요청 처리를 위한 개인정보 수집 · 이용 동의<small>수집 항목: 이름, 전화번호, 매장 이름, 전달 사항 · 목적: 본인 확인 및 삭제 요청 처리 · 보유 기간: 접수 후 1년</small></span></label>
     <p class="msg" id="msg"></p>
-    <button class="send" id="send" type="submit" disabled>삭제 요청 보내기</button>
+    <button class="send" id="send" type="submit" disabled>삭제 요청</button>
   </form>
-  <div class="card done" id="done" hidden><h2>요청을 받았어요</h2><p>적어 주신 번호로 연락드려 본인인지 확인한 뒤 처리해요.</p></div>
+  <div class="card done" id="done" hidden><h2>삭제 요청이 접수되었습니다.</h2><p>입력한 전화번호로 연락드려 본인 확인 후 처리합니다.</p></div>
   <div class="card">
-    <p style="margin:0;font-size:16px;font-weight:700">지워지는 정보 · 남는 정보</p>
-    <ul class="steps" style="margin:0">
-      <li>지워요: 이름 · 연락처 · 생일 같은 계정 정보, 직접 입력한 매출 · 고객수 · 연차 같은 기록, 로그인 기기 정보</li>
-      <li>남아요: 세금 · 근로 관련 법에서 보관하라고 정한 기록(예: 급여 명세)은 그 기간 동안만 보관한 뒤 지워요.</li>
-      <li>보통 요청을 받은 뒤 7일 안에 처리해요.</li>
-    </ul>
+    <p class="sec">삭제 및 보관 항목</p>
+    <table class="kv">
+      <tr><th>삭제</th><td>이름, 전화번호, 생일, 직급 · 지점, 매출 · 고객수 기록, 연차 사용 기록, 면담 기록, 명함 정보, 로그인 기기 정보, 알림</td></tr>
+      <tr><th>보관</th><td>급여 명세 · 휴가 기록 3년 (근로기준법 제42조)<br>매장 공용 기록(마감 · 지출 · 공지) — 작성자 표시만 삭제<br>암호화 백업 최대 1년</td></tr>
+      <tr><th>처리 기간</th><td>접수 후 7일 이내</td></tr>
+    </table>
+    <p class="lead" style="margin:0">매장 전체를 삭제하면 보관 항목도 함께 삭제됩니다. 다만 매장(사업주)이 법에 따라 보관해야 하는 기록은 삭제 전에 매장이 따로 보관해야 합니다.</p>
   </div>
-  <p class="lead"><a href="../privacy/">개인정보 처리방침</a></p>
+  <p class="lead">문의: beaulo.app@gmail.com · <a href="../privacy/">개인정보 처리방침</a></p>
 </main>
 <script>
-// 계정 삭제 요청 (12/6): 서버 함수 delete_request_web (로그인 없이) → 운영 › 계정 삭제 요청. 같은 번호 · 같은 곳 하루 3번까지
+// 계정 삭제 요청 (12/6, 12/6 합니다체): 서버 함수 delete_request_web (로그인 없이) → 운영 › 계정 삭제 요청. 같은 번호 · 같은 곳 하루 3번까지
 (function () {
   var URL_ = 'https://dvizbamnfhxrhdewoeja.supabase.co/rest/v1/rpc/delete_request_web';
   var KEY = 'sb_publishable_OTa1GnWFTKZcy8a1vImqVA_YM1RQcJF'; // 앱에도 들어 있는 공개 열쇠 (비밀 아님)
@@ -82,7 +92,7 @@
   function okNow() { return f.elements.name.value.trim() && /^0\d{1,2}-\d{3,4}-\d{4}$/.test(phone.value) && f.elements.agree.checked; }
   f.addEventListener('input', function () { send.disabled = !okNow(); msg.textContent = ''; });
   f.addEventListener('change', function () { send.disabled = !okNow(); });
-  var MSG = { bad: '이름을 적어 주세요.', bad_phone: '전화번호를 확인해 주세요.', no_agree: '개인정보 수집에 동의해 주세요.', limit: '오늘은 더 보낼 수 없어요. 내일 다시 보내 주세요.' };
+  var MSG = { bad: '이름을 입력해 주십시오.', bad_phone: '전화번호를 확인해 주십시오.', no_agree: '개인정보 수집에 동의해 주십시오.', limit: '오늘은 더 이상 요청할 수 없습니다. 내일 다시 요청해 주십시오.' };
   f.onsubmit = function (e) {
     e.preventDefault();
     if (!okNow()) return;
@@ -94,10 +104,10 @@
     }).then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
       .then(function (x) {
         if (x.ok && x.j === 'ok') { f.hidden = true; document.getElementById('done').hidden = false; window.scrollTo(0, 0); return; }
-        msg.textContent = (x.ok && MSG[x.j]) || '잠시 후 다시 시도해 주세요.';
-        send.disabled = false; send.textContent = '삭제 요청 보내기';
+        msg.textContent = (x.ok && MSG[x.j]) || '잠시 후 다시 시도해 주십시오.';
+        send.disabled = false; send.textContent = '삭제 요청';
       })
-      .catch(function () { msg.textContent = '인터넷 연결을 확인해 주세요.'; send.disabled = false; send.textContent = '삭제 요청 보내기'; });
+      .catch(function () { msg.textContent = '인터넷 연결을 확인해 주십시오.'; send.disabled = false; send.textContent = '삭제 요청'; });
   };
 })();
 </script>
